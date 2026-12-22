@@ -2,16 +2,13 @@
 
 declare(strict_types=1);
 
-session_start();
+require_once 'config/session.php';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-
-    exit();
-}
+require_post();
 
 require_once 'config/connection.php';
 
-$username = htmlspecialchars(trim($_POST['username'] ?? ''));
+$username = trim($_POST['username'] ?? '');
 $password = trim($_POST['password'] ?? '');
 $password2 = trim($_POST['password2'] ?? '');
 
@@ -47,8 +44,7 @@ $stmt = $pdo->prepare(
 
 $stmt->execute([$username, $hash]);
 
-$_SESSION['user_id'] = (int) $pdo->lastInsertId();
-$_SESSION['username'] = $username;
+log_in((int) $pdo->lastInsertId(), $username);
 
 header("Location: feed.php");
 exit();

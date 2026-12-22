@@ -14,3 +14,10 @@ A minimal Twitter-like microblogging app: register/login, post 140-character "tu
 3. Open `index.php` in the browser.
 
 DB connection defaults (localhost, user `root`, no password, database `mini_twitter`) are in `config/connection.php`.
+
+## Security
+
+- Passwords are hashed with `password_hash` and every query is prepared.
+- Every form carries a CSRF token and posts are deleted with POST, not with a link.
+- The session id changes after logging in, and its cookie is `HttpOnly` and `SameSite=Lax`.
+- Text is stored as written and escaped when it is printed.

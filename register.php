@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-session_start();
+require_once 'config/session.php';
 
 if (isset($_SESSION['user_id'])) {
 
@@ -33,6 +33,8 @@ include 'config/header.php';
 <?php endif; ?>
 
 <form action="register_process.php" method="POST">
+
+    <?= csrf_field() ?>
 
     <label>Usuario:</label>
     <input type="text" name="username" maxlength="20" required>

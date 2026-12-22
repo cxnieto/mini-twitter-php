@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-session_start();
+require_once 'config/session.php';
 
 if (!isset($_SESSION['user_id'])) {
 
@@ -10,11 +10,7 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-
-    header("Location: feed.php");
-    exit();
-}
+require_post();
 
 require_once 'config/connection.php';
 
@@ -27,7 +23,7 @@ if (empty($content)) {
     exit();
 }
 
-if (strlen($content) > 140) {
+if (mb_strlen($content) > 140) {
 
     header("Location: create_tuit.php");
     exit();

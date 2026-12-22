@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-session_start();
+require_once 'config/session.php';
 
 if (!isset($_SESSION['user_id'])) {
 
@@ -39,12 +39,13 @@ include 'config/header.php';
 
         <small><?= $post['created_at'] ?></small>
 
-        <a
-            class="delete-btn"
-            href="delete_post.php?id=<?= $post['id'] ?>"
-            onclick="return confirm('¿Seguro que deseas borrar este tuit?')">
-            Borrar
-        </a>
+        <form class="delete-form" action="delete_post.php" method="POST" onsubmit="return confirm('¿Seguro que deseas borrar este tuit?')">
+
+            <?= csrf_field() ?>
+            <input type="hidden" name="id" value="<?= (int) $post['id'] ?>">
+            <button class="delete-btn" type="submit">Borrar</button>
+
+        </form>
 
     </div>
 

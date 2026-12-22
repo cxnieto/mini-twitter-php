@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-session_start();
+require_once 'config/session.php';
 
 if (!isset($_SESSION['user_id'])) {
 
@@ -10,9 +10,11 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
+require_post();
+
 require_once 'config/connection.php';
 
-$id = (int) ($_GET['id'] ?? 0);
+$id = (int) ($_POST['id'] ?? 0);
 
 $stmt = $pdo->prepare(
     "DELETE FROM posts WHERE id = ? AND user_id = ?"

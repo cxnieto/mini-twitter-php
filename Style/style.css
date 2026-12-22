@@ -213,9 +213,17 @@ button:hover {
     font-size: 0.8rem;
 }
 
-.delete-btn {
+.delete-form {
     align-self: flex-end;
-    margin-top: 10px;
+    width: auto;
+    margin: 10px 0 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.delete-btn {
+    width: auto;
     padding: 6px 12px;
     background-color: #dc2626;
     color: white;

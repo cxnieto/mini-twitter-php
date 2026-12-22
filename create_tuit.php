@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-session_start();
+require_once 'config/session.php';
 
 if (!isset($_SESSION['user_id'])) {
 
@@ -17,6 +17,8 @@ include 'config/header.php';
 <h2>Crear Tuit</h2>
 
 <form id="tuit-form" action="post_process.php" method="POST">
+
+    <?= csrf_field() ?>
 
     <label>¿Qué estás pensando?</label>
 
