@@ -7,10 +7,12 @@ require_once __DIR__ . '/session.php';
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
-    <title>BlueX</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mini Twitter</title>
     <link rel="stylesheet" href="Style/style.css">
 </head>
 
@@ -20,34 +22,22 @@ require_once __DIR__ . '/session.php';
 
         <nav>
 
-            <a class="brand" href="feed.php">
-                Blue<span class="brand-x">X</span>
-            </a>
+            <a class="brand" href="feed.php">Mini Twitter</a>
 
             <div class="nav-links">
 
-                <a href="feed.php">Feed</a>
+                <a href="feed.php">Inicio</a>
 
                 <?php if (isset($_SESSION['user_id'])): ?>
 
-                    <a href="create_tuit.php">Crear Tuit</a>
-                    <a href="my_feed.php">My feed</a>
-                    <a href="logout.php">Log out</a>
+                    <a href="my_feed.php">Mis tuits</a>
+                    <a href="logout.php">Salir</a>
+                    <a class="write" href="create_tuit.php">Escribir</a>
 
                 <?php else: ?>
 
-                    <a href="index.php">Login</a>
-                    <a href="register.php">Register</a>
-
-                <?php endif; ?>
-
-            </div>
-
-            <div class="nav-user">
-
-                <?php if (isset($_SESSION['username'])): ?>
-
-                    <span>@<?= htmlspecialchars($_SESSION['username']) ?></span>
+                    <a href="index.php">Entrar</a>
+                    <a class="write" href="register.php">Crear cuenta</a>
 
                 <?php endif; ?>
 

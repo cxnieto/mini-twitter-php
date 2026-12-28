@@ -2,6 +2,8 @@
 
 A minimal Twitter-like microblogging app: register/login, post 140-character "tuits", view a global feed and your own feed, and delete your posts.
 
+![The feed with posts from three people](docs/feed.png)
+
 **Tech:** PHP 8 (PDO), MySQL/MariaDB, vanilla JS.
 
 ## Setup

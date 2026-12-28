@@ -14,18 +14,18 @@ include 'config/header.php';
 
 ?>
 
-<h2>Crear Cuenta</h2>
+<h1>Crear cuenta</h1>
 
 <?php if (isset($_GET['error'])): ?>
 
-    <p class="error">
+    <p class="error" role="alert">
 
         <?php if ($_GET['error'] === 'exists'): ?>
-            El usuario ya existe.
+            Ese usuario ya existe. Prueba con otro.
         <?php elseif ($_GET['error'] === 'mismatch'): ?>
-            Las contraseñas no coinciden.
+            Las contraseñas no son iguales.
         <?php elseif ($_GET['error'] === 'empty'): ?>
-            Todos los campos son obligatorios.
+            Llena los tres campos.
         <?php endif; ?>
 
     </p>
@@ -36,23 +36,23 @@ include 'config/header.php';
 
     <?= csrf_field() ?>
 
-    <label>Usuario:</label>
-    <input type="text" name="username" maxlength="20" required>
+    <label for="username">Usuario</label>
+    <input type="text" id="username" name="username" maxlength="20" required>
 
-    <label>Contraseña:</label>
-    <input type="password" name="password" required>
+    <label for="password">Contraseña</label>
+    <input type="password" id="password" name="password" required>
 
-    <label>Confirmar Contraseña:</label>
-    <input type="password" name="password2" required>
+    <label for="password2">Repite la contraseña</label>
+    <input type="password" id="password2" name="password2" required>
 
     <button type="submit">
-        Registrarse
+        Crear cuenta
     </button>
 
 </form>
 
 <div class="buttons">
-    <a href="index.php">Ya tengo cuenta</a>
+    ¿Ya tienes cuenta? <a href="index.php">Entra</a>
 </div>
 
 <?php include 'config/footer.php'; ?>

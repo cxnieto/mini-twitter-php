@@ -23,32 +23,13 @@ $stmt->execute([$_SESSION['user_id']]);
 
 $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+require_once 'config/posts.php';
 include 'config/header.php';
 
 ?>
 
-<h2>My Feed</h2>
+<h1>Mis tuits</h1>
 
-<?php foreach ($posts as $post): ?>
-
-    <div class="post">
-
-        <strong>@<?= htmlspecialchars($post['username']) ?></strong>
-
-        <p><?= htmlspecialchars($post['content']) ?></p>
-
-        <small><?= $post['created_at'] ?></small>
-
-        <form class="delete-form" action="delete_post.php" method="POST" onsubmit="return confirm('¿Seguro que deseas borrar este tuit?')">
-
-            <?= csrf_field() ?>
-            <input type="hidden" name="id" value="<?= (int) $post['id'] ?>">
-            <button class="delete-btn" type="submit">Borrar</button>
-
-        </form>
-
-    </div>
-
-<?php endforeach; ?>
+<?php show_posts($posts, 'Aún no has escrito nada. Tu primer tuit aparecerá aquí.'); ?>
 
 <?php include 'config/footer.php'; ?>

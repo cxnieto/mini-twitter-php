@@ -8,13 +8,10 @@ textarea.addEventListener("input", (e) => {
     const value = e.target.value;
     const restantes = MAX - value.length;
 
-    counter.innerText = restantes;
+    counter.innerText = restantes >= 0 ? `Te quedan ${restantes}` : `Te pasaste por ${-restantes}`;
 
-    if (restantes < 20) {
-        counter.style.color = "red";
-    } else {
-        counter.style.color = "black";
-    }
+    counter.classList.toggle("low", restantes < 20);
+    form.querySelector("button").disabled = restantes < 0;
 });
 
 form.addEventListener("submit", (e) => {

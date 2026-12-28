@@ -14,12 +14,12 @@ include 'config/header.php';
 
 ?>
 
-<h2>Iniciar Sesión</h2>
+<h1>Entrar</h1>
 
 <?php if (isset($_GET['error'])): ?>
 
-    <p class="error">
-        Usuario o contraseña incorrecta.
+    <p class="error" role="alert">
+        El usuario o la contraseña no coinciden. Inténtalo otra vez.
     </p>
 
 <?php endif; ?>
@@ -28,11 +28,11 @@ include 'config/header.php';
 
     <?= csrf_field() ?>
 
-    <label>Usuario:</label>
-    <input type="text" name="username" required>
+    <label for="username">Usuario</label>
+    <input type="text" id="username" name="username" required>
 
-    <label>Contraseña:</label>
-    <input type="password" name="password" required>
+    <label for="password">Contraseña</label>
+    <input type="password" id="password" name="password" required>
 
     <button type="submit">
         Entrar
@@ -41,7 +41,7 @@ include 'config/header.php';
 </form>
 
 <div class="buttons">
-    <a href="register.php">Crear Cuenta</a>
+    ¿Primera vez? <a href="register.php">Crea tu cuenta</a>
 </div>
 
 <?php include 'config/footer.php'; ?>

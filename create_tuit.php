@@ -14,21 +14,21 @@ include 'config/header.php';
 
 ?>
 
-<h2>Crear Tuit</h2>
+<h1>¿Qué estás pensando?</h1>
 
 <form id="tuit-form" action="post_process.php" method="POST">
 
     <?= csrf_field() ?>
 
-    <label>¿Qué estás pensando?</label>
-
     <textarea
         id="content"
         name="content"
+        aria-label="Tu tuit"
+        placeholder="Hasta 140 caracteres"
         rows="4"
         required></textarea>
 
-    <p id="counter">140</p>
+    <p id="counter" aria-live="polite">Te quedan 140</p>
 
     <button type="submit">
         Publicar
