@@ -1,0 +1,14 @@
+{
+  "name": "mini-twitter-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "php-wasm": "0.2.0",
+    "php-wasm-mbstring": "0.2.0",
+    "php-wasm-sqlite": "0.2.0"
+  }
+}
