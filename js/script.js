@@ -4,9 +4,11 @@ const counter = document.querySelector("#counter");
 
 const MAX = 140;
 
+// PHP counts characters, and an emoji is one.
+const size = (text) => [...text.trim()].length;
+
 textarea.addEventListener("input", (e) => {
-    const value = e.target.value;
-    const restantes = MAX - value.length;
+    const restantes = MAX - size(e.target.value);
 
     counter.innerText = restantes >= 0 ? `Te quedan ${restantes}` : `Te pasaste por ${-restantes}`;
 
@@ -15,9 +17,7 @@ textarea.addEventListener("input", (e) => {
 });
 
 form.addEventListener("submit", (e) => {
-    const value = textarea.value;
-
-    if (value.length > MAX) {
+    if (size(textarea.value) > MAX) {
         e.preventDefault();
         alert("El tuit supera los 140 caracteres.");
     }

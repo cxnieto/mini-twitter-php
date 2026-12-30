@@ -24,6 +24,8 @@ include 'config/header.php';
             Ese usuario ya existe. Prueba con otro.
         <?php elseif ($_GET['error'] === 'mismatch'): ?>
             Las contraseñas no son iguales.
+        <?php elseif ($_GET['error'] === 'long'): ?>
+            El usuario tiene 20 caracteres como máximo.
         <?php elseif ($_GET['error'] === 'empty'): ?>
             Llena los tres campos.
         <?php endif; ?>

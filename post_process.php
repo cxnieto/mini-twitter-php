@@ -14,10 +14,10 @@ require_post();
 
 require_once 'config/connection.php';
 
-$content = trim($_POST['content'] ?? '');
+$content = posted('content');
 $user_id = $_SESSION['user_id'];
 
-if (empty($content)) {
+if ($content === '') {
 
     header("Location: create_tuit.php");
     exit();
@@ -25,7 +25,9 @@ if (empty($content)) {
 
 if (mb_strlen($content) > 140) {
 
-    header("Location: create_tuit.php");
+    $_SESSION['draft'] = $content;
+
+    header("Location: create_tuit.php?error=long");
     exit();
 }
 

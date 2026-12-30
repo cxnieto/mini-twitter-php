@@ -16,7 +16,7 @@ $stmt = $pdo->prepare(
     "SELECT posts.id, posts.content, posts.created_at, posts.user_id, users.username
     FROM posts INNER JOIN users ON posts.user_id = users.id
     WHERE posts.user_id = ?
-    ORDER BY posts.created_at DESC"
+    ORDER BY posts.created_at DESC, posts.id DESC LIMIT 100"
 );
 
 $stmt->execute([$_SESSION['user_id']]);

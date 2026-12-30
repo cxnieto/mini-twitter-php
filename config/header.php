@@ -31,7 +31,7 @@ require_once __DIR__ . '/session.php';
                 <?php if (isset($_SESSION['user_id'])): ?>
 
                     <a href="my_feed.php">Mis tuits</a>
-                    <a href="logout.php">Salir</a>
+                    <form action="logout.php" method="POST"><?= csrf_field() ?><button type="submit">Salir</button></form>
                     <a class="write" href="create_tuit.php">Escribir</a>
 
                 <?php else: ?>

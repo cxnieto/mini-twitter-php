@@ -8,8 +8,8 @@ require_post();
 
 require_once 'config/connection.php';
 
-$username = trim($_POST['username'] ?? '');
-$password = trim($_POST['password'] ?? '');
+$username = posted('username');
+$password = posted('password');
 
 $stmt = $pdo->prepare(
     "SELECT * FROM users WHERE username = ?"

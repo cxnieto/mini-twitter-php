@@ -2,6 +2,8 @@
 
 require_once 'config/session.php';
 
+require_post();
+
 session_unset();
 
 session_destroy();

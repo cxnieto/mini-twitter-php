@@ -14,7 +14,7 @@ require_post();
 
 require_once 'config/connection.php';
 
-$id = (int) ($_POST['id'] ?? 0);
+$id = (int) posted('id');
 
 $stmt = $pdo->prepare(
     "DELETE FROM posts WHERE id = ? AND user_id = ?"

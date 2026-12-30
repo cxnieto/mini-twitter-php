@@ -69,6 +69,18 @@ a {
     text-decoration: underline;
 }
 
+.nav-links form button {
+    background: none;
+    color: var(--ink);
+    font-weight: inherit;
+    padding: 8px 0;
+}
+
+.nav-links form button:hover {
+    background: none;
+    text-decoration: underline;
+}
+
 .nav-links .write,
 button {
     border: 0;

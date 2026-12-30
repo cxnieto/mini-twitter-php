@@ -64,7 +64,7 @@ export class Site {
       const at = line.indexOf(':'), name = line.slice(0, at).toLowerCase()
       if (name !== 'set-cookie') headers[name] = line.slice(at + 1).trim()
     }
-    if (about.session) this.cookies = { PHPSESSID: about.session }
+    this.cookies = about.session ? { PHPSESSID: about.session } : {}
     return { status: headers.location && about.status === 200 ? 302 : about.status, headers, body: new TextDecoder().decode(Uint8Array.from(atob(about.page), c => c.charCodeAt(0))) }
   }
 

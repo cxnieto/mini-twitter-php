@@ -33,6 +33,6 @@ npm run build   # writes demo/dist, to be served by any web server
 ## Security
 
 - Passwords are hashed with `password_hash` and every query is prepared.
-- Every form carries a CSRF token and posts are deleted with POST, not with a link.
+- Every form carries a CSRF token. Posts are deleted, and the session is closed, with POST and not with a link.
 - The session id changes after logging in, and its cookie is `HttpOnly` and `SameSite=Lax`.
 - Text is stored as written and escaped when it is printed.

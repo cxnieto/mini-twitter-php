@@ -9,7 +9,7 @@ require_once 'config/connection.php';
 $stmt = $pdo->query(
     "SELECT posts.id, posts.content, posts.created_at, posts.user_id, users.username
     FROM posts INNER JOIN users ON posts.user_id = users.id
-    ORDER BY posts.created_at DESC"
+    ORDER BY posts.created_at DESC, posts.id DESC LIMIT 100"
 );
 
 $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
